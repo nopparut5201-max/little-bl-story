@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>ฤดูที่เราได้พบกัน — A Little BL Story</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap');
+:root{--ink:#302b43;--muted:#746d83;--pink:#f7a9c4;--lav:#c9b8f3;--cream:#fffaf6}
+*{box-sizing:border-box}body{margin:0;background:#eee8f7;color:var(--ink);font-family:'Prompt','Kanit',sans-serif;min-height:100vh;display:grid;place-items:center;padding:16px}
+.game{width:min(100%,1000px);min-height:min(760px,95vh);background:var(--cream);border-radius:26px;overflow:hidden;box-shadow:0 22px 70px #59466a30;display:flex;flex-direction:column;position:relative}
+.top{height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;border-bottom:1px solid #eee6ed;background:#fffdfb;font-size:12px;letter-spacing:.08em;color:#8b7d92}
+.brand{font-weight:700;color:#9d789d}.chapter{font-weight:500}
+.stage{height:390px;position:relative;overflow:hidden;background:linear-gradient(180deg,#f9c9d6 0%,#f9dce0 48%,#d9d8ef 100%)}
+.stage:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 15% 25%,#fff9 0 3%,transparent 3.5%),radial-gradient(ellipse at 78% 18%,#fff8 0 2%,transparent 2.5%),linear-gradient(0deg,#8e9aaf55 0 18%,transparent 18%);pointer-events:none}
+.sun{position:absolute;width:110px;height:110px;border-radius:50%;background:#fff1d4;right:13%;top:48px;box-shadow:0 0 50px #fff8}
+.cloud{position:absolute;width:130px;height:34px;border-radius:40px;background:#fff8;top:100px;left:13%;filter:blur(1px)}.cloud:before,.cloud:after{content:"";position:absolute;background:inherit;border-radius:50%;width:52px;height:52px;top:-23px;left:20px}.cloud:after{left:58px;top:-13px;width:40px;height:40px}
+.window{position:absolute;bottom:0;left:0;right:0;height:95px;background:linear-gradient(0deg,#8492a8aa,#a9a9c088);border-top:4px solid #fff8}
+.window:before{content:"";position:absolute;left:49%;height:100%;width:7px;background:#fff8}.window:after{content:"";position:absolute;left:0;right:0;top:44%;height:6px;background:#fff8}
+.character{position:absolute;bottom:-16px;width:255px;height:350px;transition:transform .4s,opacity .4s;filter:drop-shadow(0 10px 12px #51445b35)}
+.character.left{left:17%}.character.right{right:15%;transform:scaleX(-1)}
+.character svg{width:100%;height:100%}
+.character.hidden{opacity:0;transform:translateY(35px)}
+.character.right.hidden{transform:scaleX(-1) translateY(35px)}
+.scene-label{position:absolute;left:22px;top:18px;padding:7px 13px;border-radius:30px;background:#fff9;color:#7d6b87;font-size:12px;backdrop-filter:blur(8px)}
+.bottom{padding:0 24px 22px;flex:1;display:flex;flex-direction:column}
+.status{display:flex;align-items:center;justify-content:space-between;margin:14px 0 10px;color:#9a8c9c;font-size:11px}
+.meter{display:flex;align-items:center;gap:8px}.heartbar{width:90px;height:6px;background:#eee5ee;border-radius:9px;overflow:hidden}.heartfill{height:100%;width:20%;background:linear-gradient(90deg,#f5a3bf,#c6a7ed);transition:width .3s}
+.dialogue{background:white;border:1px solid #f0e6ed;border-radius:18px;padding:18px 20px;box-shadow:0 7px 20px #604e6c0c;min-height:128px}
+.speaker{font-size:13px;font-weight:700;color:#b17d9f;margin-bottom:7px}.line{font-size:15px;line-height:1.8;color:#4b4358}
+.choices{display:grid;gap:9px;margin-top:14px}
+.choice{border:1px solid #e9dce9;background:#fff;border-radius:13px;padding:12px 15px;text-align:left;font:500 14px 'Prompt',sans-serif;color:#5a5067;cursor:pointer;transition:.18s}
+.choice:hover{border-color:#d1a5ce;background:#fff6fb;transform:translateY(-1px)}
+.choice:active{transform:scale(.99)}
+.nextrow{display:flex;justify-content:flex-end;margin-top:12px}
+.next{border:0;border-radius:30px;padding:11px 22px;background:linear-gradient(100deg,#eaa5bf,#b8a4e9);color:white;font:600 13px 'Prompt';cursor:pointer;box-shadow:0 6px 16px #d2a7cc55}
+.next:disabled{opacity:.4;cursor:default}
+.footer{font-size:10px;color:#b1a5b2;text-align:center;padding:10px}
+.overlay{position:absolute;inset:0;background:#29253dbb;display:none;place-items:center;padding:20px;z-index:5}
+.overlay.show{display:grid}.modal{background:#fffaf8;border-radius:22px;padding:28px;text-align:center;width:min(100%,420px);box-shadow:0 20px 50px #17132755}
+.modal h1{font-size:24px;margin:0 0 8px;color:#a2769a}.modal p{line-height:1.8;color:#665c70;font-size:14px}
+.modal button{margin-top:12px}
+@media(max-width:650px){body{padding:0;background:#fffaf6}.game{min-height:100dvh;border-radius:0;box-shadow:none}.stage{height:37vh;min-height:245px}.character{width:190px;height:270px;bottom:-14px}.character.left{left:4%}.character.right{right:3%}.bottom{padding:0 14px 16px}.dialogue{padding:15px;min-height:120px}.line{font-size:14px}.top{padding:0 15px}.scene-label{left:13px;top:12px}}
+</style>
+</head>
+<body>
+<div class="game">
+ <div class="top"><div class="brand">✦ LITTLE STORY STUDIO</div><div class="chapter" id="chapter">บทที่ 1 · วันฝนพรำ</div><div>2D VISUAL NOVEL</div></div>
+ <section class="stage" id="stage">
+  <div class="sun"></div><div class="cloud"></div><div class="window"></div>
+  <div class="scene-label" id="location">คาเฟ่เล็ก ๆ ข้างโรงเรียน</div>
+  <div class="character left" id="charA">
+   <svg viewBox="0 0 260 360" role="img" aria-label="คิณ ตัวละครผมสีดำ">
+    <path d="M35 360 Q38 260 75 235 L185 235 Q224 268 228 360" fill="#6b789b"/>
+    <path d="M80 245 Q130 278 180 245 L197 360 L62 360Z" fill="#f5f0f2"/>
+    <path d="M75 240 Q130 280 185 240 L204 360 L56 360Z" fill="#64718f"/>
+    <path d="M90 239 L130 285 L170 239" fill="none" stroke="#e8dfe8" stroke-width="5"/>
+    <rect x="110" y="204" width="42" height="54" rx="18" fill="#e9b99f"/>
+    <ellipse cx="131" cy="143" rx="69" ry="88" fill="#f1c8b1"/>
+    <path d="M63 143 Q46 57 116 43 Q184 25 205 91 Q212 119 197 151 Q191 92 163 91 Q126 119 72 102Z" fill="#292735"/>
+    <path d="M66 123 Q82 63 133 64 Q176 61 198 113 Q174 91 150 99 Q116 113 66 123" fill="#353140"/>
+    <path d="M87 147 Q100 138 112 147" stroke="#433644" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M150 147 Q163 138 176 147" stroke="#433644" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <ellipse cx="101" cy="157" rx="5" ry="7" fill="#4a5268"/><ellipse cx="163" cy="157" rx="5" ry="7" fill="#4a5268"/>
+    <path d="M125 181 Q136 188 146 179" stroke="#bd7d7b" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M70 173 Q83 184 94 178 M169 178 Q184 184 193 171" stroke="#e9a5a4" stroke-width="8" opacity=".5" fill="none" stroke-linecap="round"/>
+   </svg>
+  </div>
+  <div class="character right" id="charB">
+   <svg viewBox="0 0 260 360" role="img" aria-label="เรย์ ตัวละครผมน้ำตาล">
+    <path d="M35 360 Q38 260 75 235 L185 235 Q224 268 228 360" fill="#b4a2c9"/>
+    <path d="M78 245 Q130 280 182 245 L205 360 L55 360Z" fill="#f1e9df"/>
+    <path d="M110 204 H153 V258 H110Z" fill="#d9a78f"/>
+    <ellipse cx="131" cy="143" rx="69" ry="88" fill="#f4cdb8"/>
+    <path d="M62 143 Q48 69 111 48 Q173 24 202 91 Q218 132 193 159 Q189 101 162 91 Q128 117 73 105Z" fill="#795345"/>
+    <path d="M70 113 Q91 57 143 64 Q177 63 197 112 Q165 88 143 101 Q106 117 70 113" fill="#936650"/>
+    <path d="M87 148 Q100 138 112 147 M150 147 Q163 138 176 147" stroke="#654b50" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <ellipse cx="101" cy="157" rx="5" ry="7" fill="#536d77"/><ellipse cx="163" cy="157" rx="5" ry="7" fill="#536d77"/>
+    <path d="M125 181 Q136 188 146 179" stroke="#bd7d7b" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M70 173 Q83 184 94 178 M169 178 Q184 184 193 171" stroke="#e9a5a4" stroke-width="8" opacity=".5" fill="none" stroke-linecap="round"/>
+   </svg>
+  </div>
+ </section>
+ <section class="bottom">
+  <div class="status"><span id="progress">ความคืบหน้า · 1 / 6</span><div class="meter">♡ ความสนิท <div class="heartbar"><div class="heartfill" id="heartfill"></div></div><b id="score">1</b></div></div>
+  <div class="dialogue"><div class="speaker" id="speaker">ผู้บรรยาย</div><div class="line" id="line">ฝนตกตั้งแต่เลิกเรียน… และนี่คือวันที่ฉันได้เจอกับเขาเป็นครั้งแรก</div></div>
+  <div class="choices" id="choices"></div>
+  <div class="nextrow"><button class="next" id="next" onclick="advance()">อ่านต่อ →</button></div>
+ </section>
+ <div class="footer">เรื่องสั้นแนว Boy Love · ทุกตัวละครเป็นวัยเรียนวัยใกล้เคียงกัน · เล่นจบได้ในประมาณ 3–5 นาที</div>
+ <div class="overlay" id="overlay"><div class="modal"><div style="font-size:38px">💗</div><h1 id="endingTitle">ปลายทางของเรา</h1><p id="endingText"></p><button class="next" onclick="restart()">เล่นอีกครั้ง ↻</button></div></div>
+</div>
+<script>
+const scenes=[
+ {chapter:'บทที่ 1 · วันฝนพรำ',loc:'คาเฟ่เล็ก ๆ ข้างโรงเรียน',speaker:'ผู้บรรยาย',text:'ฝนตกตั้งแต่เลิกเรียน… ฉันแวะหลบฝนในคาเฟ่เล็ก ๆ และเห็นใครบางคนนั่งอยู่ตรงริมหน้าต่าง',who:'both',choices:[['เดินเข้าไปทักเขา',1],['สั่งโกโก้แล้วนั่งโต๊ะใกล้ ๆ',0]]},
+ {chapter:'บทที่ 1 · วันฝนพรำ',loc:'คาเฟ่เล็ก ๆ ข้างโรงเรียน',speaker:'เรย์',text:'“เอ่อ… ตรงนี้ว่างนะ ถ้าไม่รังเกียจ มานั่งด้วยกันก็ได้” เขาเลื่อนกระเป๋าออกจากเก้าอี้ข้าง ๆ',who:'B',choices:[['“ขอบคุณนะ เราชื่อคิณ”',1],['“นายมาที่นี่บ่อยเหรอ?”',1]]},
+ {chapter:'บทที่ 2 · เพลงที่ชอบ',loc:'โต๊ะริมหน้าต่าง',speaker:'เรย์',text:'“เราชอบมานั่งฟังเพลงตอนฝนตกน่ะ แล้วนายล่ะ ชอบฟังเพลงแนวไหน?”',who:'B',choices:[['ถามว่าเขาฟังเพลงอะไรอยู่',1],['เล่าเพลงโปรดของตัวเองให้ฟัง',1],['แซวว่าโรแมนติกจังนะ',2]]},
+ {chapter:'บทที่ 2 · เพลงที่ชอบ',loc:'โต๊ะริมหน้าต่าง',speaker:'คิณ',text:'บทสนทนาไหลไปเรื่อย ๆ จนฝนเริ่มซา เรย์ยิ้มให้ฉัน ก่อนจะยื่นหูฟังข้างหนึ่งมาให้',who:'A',choices:[['รับหูฟังแล้วนั่งฟังด้วยกัน',2],['บอกว่าไว้คราวหน้าค่อยฟังด้วยกัน',1]]},
+ {chapter:'บทที่ 3 · ก่อนกลับบ้าน',loc:'หน้าร้านใต้แสงเย็น',speaker:'เรย์',text:'“วันนี้สนุกดีนะ… ถ้าไม่รีบกลับ เราขอไลน์ไว้ได้ไหม?” เขาพูดพลางหลบสายตาเล็กน้อย',who:'B',choices:[['ยิ้มแล้วส่งช่องทางติดต่อให้',2],['ตอบตกลงแบบเขิน ๆ',1],['บอกว่าไว้เจอกันพรุ่งนี้ก็ได้',0]]},
+ {chapter:'บทสุดท้าย · คำตอบ',loc:'หน้าร้านใต้ท้องฟ้าหลังฝน',speaker:'ผู้บรรยาย',text:'ฝนหยุดแล้ว แต่ความรู้สึกบางอย่างกลับเพิ่งเริ่มต้น…',who:'both',choices:[]}
+];
+let i=0,score=1,locked=false;
+const $=id=>document.getElementById(id);
+function render(){
+ const s=scenes[i];$('chapter').textContent=s.chapter;$('location').textContent=s.loc;$('speaker').textContent=s.speaker;$('line').textContent=s.text;$('progress').textContent=`ความคืบหน้า · ${i+1} / ${scenes.length}`;$('score').textContent=score;$('heartfill').style.width=Math.min(100,score/9*100)+'%';
+ $('charA').style.opacity=(s.who==='B')?'.35':'1';$('charB').style.opacity=(s.who==='A')?'.35':'1';
+ $('choices').innerHTML='';locked=false;
+ if(s.choices.length){s.choices.forEach(([t,v])=>{let b=document.createElement('button');b.className='choice';b.textContent=t;b.onclick=()=>{if(locked)return;locked=true;score+=v;$('score').textContent=score;$('heartfill').style.width=Math.min(100,score/9*100)+'%';$('choices').innerHTML='<div style="font-size:12px;color:#a58ca5;padding:8px">✦ บันทึกคำตอบแล้ว</div>';$('next').disabled=false};$('choices').appendChild(b)});$('next').disabled=true;$('next').textContent='อ่านต่อ →';}
+ else {$('next').disabled=false;$('next').textContent='ดูตอนจบ ♡'}
+}
+function advance(){if(i<scenes.length-1){i++;render()}else showEnding()}
+function showEnding(){let title,desc;if(score>=8){title='♡ เริ่มต้นของเรา';desc='เรย์ยิ้มกว้างเมื่อเห็นข้อความจากคิณคืนนั้น “พรุ่งนี้เจอกันนะ” บางทีความรักอาจเริ่มจากวันฝนตกธรรมดาวันหนึ่งก็ได้';}else if(score>=5){title='☁️ ไว้พบกันอีกนะ';desc='ทั้งคู่แลกช่องทางติดต่อกัน แม้ยังไม่รู้ว่าความสัมพันธ์จะไปทางไหน แต่ก็มีเหตุผลดี ๆ ให้รอวันพรุ่งนี้';}else{title='🌷 ความทรงจำแสนดี';desc='ทั้งคู่แยกย้ายกลับบ้านพร้อมรอยยิ้ม บางความรู้สึกอาจต้องใช้เวลา และเรื่องราวของพวกเขายังมีโอกาสเริ่มใหม่';}$('endingTitle').textContent=title;$('endingText').textContent=desc;$('overlay').classList.add('show')}
+function restart(){i=0;score=1;$('overlay').classList.remove('show');render()}
+render();
+</script>
+</body></html>
